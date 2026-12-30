@@ -1,0 +1,30 @@
+[
+  {
+    "id": "pomada",
+    "nome": "Pomada modeladora",
+    "detalhe": "Efeito seco, 100 g",
+    "preco": 48,
+    "foto": "pomada"
+  },
+  {
+    "id": "oleo",
+    "nome": "Óleo de barba",
+    "detalhe": "Hidrata sem pesar, 30 ml",
+    "preco": 42,
+    "foto": "oleo"
+  },
+  {
+    "id": "shampoo",
+    "nome": "Shampoo",
+    "detalhe": "Cabelo e barba, 250 ml",
+    "preco": 39,
+    "foto": "shampoo"
+  },
+  {
+    "id": "pincel",
+    "nome": "Pincel de barbear",
+    "detalhe": "Cerdas macias",
+    "preco": 65,
+    "foto": "pincel"
+  }
+]

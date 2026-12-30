@@ -1,0 +1,79 @@
+{
+  "nome": "Farpa",
+  "url": "https://farpa.bittracos.workers.dev",
+  "demonstrativo": true,
+  "avisoDemonstrativo": "Site demonstrativo. Barbearia, profissionais e informações fictícios.",
+  "titulo": "Farpa Barbearia em Curitiba | Corte, barba e estilo",
+  "descricao": "Corte, barba, sobrancelha e pigmentação em Curitiba. Veja os preços, escolha o barbeiro e agende pelo WhatsApp.",
+  "whatsapp": "",
+  "telefone": "(41) 90000-0000",
+  "email": "contato@farpa.example",
+  "instagram": {
+    "usuario": "@farpa.barbearia",
+    "url": ""
+  },
+  "endereco": {
+    "rua": "Rua das Navalhas, 120",
+    "bairro": "Centro",
+    "cidade": "Curitiba",
+    "uf": "PR",
+    "cep": "80000-000"
+  },
+  "fuso": "America/Sao_Paulo",
+  "horarios": [
+    {
+      "rotulo": "Segunda a sexta",
+      "dias": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "abre": "09:00",
+      "fecha": "20:00"
+    },
+    {
+      "rotulo": "Sábado",
+      "dias": [
+        6
+      ],
+      "abre": "09:00",
+      "fecha": "18:00"
+    },
+    {
+      "rotulo": "Domingo",
+      "dias": [
+        0
+      ],
+      "abre": null,
+      "fecha": null
+    }
+  ],
+  "agendamento": {
+    "linkExterno": "",
+    "periodos": [
+      {
+        "id": "manha",
+        "rotulo": "Manhã",
+        "ate": "12:00"
+      },
+      {
+        "id": "tarde",
+        "rotulo": "Tarde",
+        "ate": "18:00"
+      },
+      {
+        "id": "noite",
+        "rotulo": "Noite",
+        "ate": "23:59"
+      }
+    ]
+  },
+  "pagamento": [
+    "Pix",
+    "Cartão de débito",
+    "Cartão de crédito",
+    "Dinheiro"
+  ]
+}

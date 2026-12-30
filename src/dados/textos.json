@@ -1,0 +1,191 @@
+{
+  "menu": [
+    {
+      "texto": "Início",
+      "id": "inicio"
+    },
+    {
+      "texto": "Serviços",
+      "id": "servicos"
+    },
+    {
+      "texto": "Barbeiros",
+      "id": "barbeiros"
+    },
+    {
+      "texto": "Planos",
+      "id": "planos"
+    },
+    {
+      "texto": "Galeria",
+      "id": "galeria"
+    },
+    {
+      "texto": "Contato",
+      "id": "contato"
+    }
+  ],
+  "agendar": "Agendar horário",
+  "hero": {
+    "etiqueta": "Barbearia premium",
+    "linhas": [
+      "Corte, barba",
+      "e estilo"
+    ],
+    "destaque": "para o seu dia a dia.",
+    "texto": "Você escolhe o barbeiro e o horário. A gente cuida do resto, sem fila e sem pressa.",
+    "botao": "Agendar meu corte",
+    "conheca": "Conheça a barbearia",
+    "confianca": {
+      "valor": null,
+      "texto": "clientes atendidos"
+    },
+    "foto": "Barbeiro de cabelo preso penteia um cliente de barba e coque"
+  },
+  "servicos": {
+    "etiqueta": "Serviços",
+    "linhas": [
+      "Cuidado que"
+    ],
+    "antes": "define",
+    "destaque": "você.",
+    "texto": "Quatro serviços, preço na mesa antes de sentar. Dá para combinar mais de um no mesmo horário."
+  },
+  "espaco": {
+    "etiqueta": "Nosso espaço",
+    "linhas": [
+      "Um espaço moderno"
+    ],
+    "destaque": "feito para você.",
+    "texto": "Piso xadrez, cadeira firme e música num volume em que dá para conversar. Chegue dez minutos antes e tome um café.",
+    "botao": "Fazer um tour",
+    "alt": "Salão com piso xadrez, bancadas com espelhos e cadeiras de barbeiro sob luz quente"
+  },
+  "tour": [
+    {
+      "foto": "espaco",
+      "legenda": "Bancadas e piso xadrez"
+    },
+    {
+      "foto": "luzes",
+      "legenda": "Salão principal"
+    },
+    {
+      "foto": "bancada",
+      "legenda": "Atendimento lado a lado"
+    },
+    {
+      "foto": "salao",
+      "legenda": "Cadeira do fundo"
+    }
+  ],
+  "numeros": {
+    "etiqueta": "A barbearia",
+    "linhas": [
+      "Muito mais que"
+    ],
+    "destaque": "um corte.",
+    "itens": [
+      {
+        "icone": "users",
+        "valor": null,
+        "texto": "clientes atendidos"
+      },
+      {
+        "icone": "user-round",
+        "valor": 4,
+        "texto": "barbeiros na equipe"
+      },
+      {
+        "icone": "star",
+        "valor": null,
+        "texto": "nota média no Google"
+      }
+    ]
+  },
+  "faixa": "Experimente a",
+  "vantagens": {
+    "etiqueta": "Por que escolher a gente",
+    "linhas": [
+      "As vantagens de",
+      "cuidar do visual aqui."
+    ],
+    "alt": "Cliente de olhos fechados, relaxado na cadeira",
+    "esquerda": [
+      {
+        "icone": "calendar-check",
+        "texto": "Horário marcado, sem fila"
+      },
+      {
+        "icone": "receipt",
+        "texto": "Preço combinado antes"
+      },
+      {
+        "icone": "user-round",
+        "texto": "Você escolhe o barbeiro"
+      }
+    ],
+    "direita": [
+      "Toalha quente na barba",
+      "Lavagem inclusa no corte",
+      "Navalha com lâmina descartável"
+    ]
+  },
+  "planos": {
+    "etiqueta": "Planos",
+    "linhas": [
+      "Um valor por mês,"
+    ],
+    "destaque": "visual em dia.",
+    "texto": "Sem fidelidade. Venha quantas vezes quiser, sempre com horário marcado.",
+    "botao": "Quero assinar",
+    "selo": "Inclui os dois"
+  },
+  "equipe": {
+    "etiqueta": "Barbeiros",
+    "linhas": [
+      "Escolha quem"
+    ],
+    "destaque": "cuida de você."
+  },
+  "loja": {
+    "etiqueta": "Loja",
+    "linhas": [
+      "Tudo que você precisa"
+    ],
+    "destaque": "em um só lugar.",
+    "texto": "Os produtos que usamos na cadeira. Reserve e retire na próxima visita.",
+    "botao": "Reservar pelo WhatsApp",
+    "alt": "Barbeiro de chapéu atende um cliente ao lado das prateleiras de produtos"
+  },
+  "galeria": {
+    "etiqueta": "Galeria de estilos",
+    "linhas": [
+      "Veja nossos"
+    ],
+    "destaque": "últimos cortes.",
+    "todos": "Ver todos"
+  },
+  "depoimentos": {
+    "etiqueta": "Depoimentos",
+    "linhas": [
+      "O que dizem"
+    ],
+    "destaque": "os clientes.",
+    "aviso": "Textos de exemplo. Troque pelos depoimentos reais da barbearia."
+  },
+  "duvidas": {
+    "etiqueta": "Dúvidas",
+    "linhas": [
+      "Antes de"
+    ],
+    "destaque": "marcar."
+  },
+  "final": {
+    "linhas": [
+      "Pronto para um"
+    ],
+    "destaque": "visual novo?",
+    "texto": "Escolha o serviço e o dia. Leva menos de um minuto."
+  }
+}

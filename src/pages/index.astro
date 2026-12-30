@@ -1,0 +1,244 @@
+---
+import Base from '../layouts/Base.astro';
+import Botao from '../componentes/Botao.astro';
+import Foto from '../componentes/Foto.astro';
+import Icone from '../componentes/Icone.astro';
+import Titulo from '../componentes/Titulo.astro';
+import barbearia from '../dados/barbearia.json';
+import servicos from '../dados/servicos.json';
+import equipe from '../dados/equipe.json';
+import planos from '../dados/planos.json';
+import produtos from '../dados/produtos.json';
+import galeria from '../dados/galeria.json';
+import depoimentos from '../dados/depoimentos.json';
+import duvidas from '../dados/duvidas.json';
+import t from '../dados/textos.json';
+import { linkWhatsapp, mensagemPlano, mensagemProduto, reais } from '../lib/agenda.js';
+import { dadosEstruturados } from '../lib/schema.js';
+const b = barbearia, zap = (m: string) => linkWhatsapp(b.whatsapp, m);
+const schema = dadosEstruturados({ barbearia, servicos, duvidas }, `${b.url}/og.jpg`);
+const CONFIRMAR = '[CONFIRMAR]';
+---
+<Base titulo={b.titulo} descricao={b.descricao} {schema}>
+  <section class="hero" id="inicio" data-alvo="inicio">
+    <div class="largura hero-grade">
+      <div class="hero-texto">
+        <p class="etiqueta">{t.hero.etiqueta}</p>
+        <h1>
+          {t.hero.linhas.map((l, i) => <Fragment><span class="linha"><span style={`--i:${i}`}>{l}</span></span>{' '}</Fragment>)}
+          <span class="linha"><em>{t.hero.destaque}</em></span>
+        </h1>
+        <p class="apoio">{t.hero.texto}</p>
+        <div class="acoes">
+          <Botao>{t.hero.botao}</Botao>
+          <button class="conhecer" type="button" data-tour="auto"><i><Icone nome="play" t={18} /></i>{t.hero.conheca}</button>
+        </div>
+        <div class="confianca">
+          <Foto nome="salao" alt="" larguras={[160]} sizes="72px" class="mini-salao" />
+          <span class="rostos">{[1, 2, 3].map((n) => <Foto nome={`rosto-${n}`} alt="" larguras={[96]} sizes="40px" />)}</span>
+          <p><strong>{t.hero.confianca.valor ?? CONFIRMAR}</strong> {t.hero.confianca.texto}</p>
+        </div>
+      </div>
+      <div class="hero-foto">
+        <span class="disco" aria-hidden="true"></span>
+        <Foto nome="hero" alt={t.hero.foto} larguras={[480, 760, 1000, 1300]} sizes="(max-width: 767px) 100vw, 50vw" prioridade />
+      </div>
+      <ul class="hero-lista" aria-label="Serviços">
+        {servicos.map((s, i) => <li style={`--i:${i}`}>{s.nome}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="clara" id="servicos" data-alvo="servicos">
+    <div class="largura">
+      <div class="cabeca">
+        <Titulo {...t.servicos} />
+        <p class="apoio">{t.servicos.texto}</p>
+        <div class="setas" data-setas hidden>
+          <button type="button" class="seta" data-passo="-1" aria-label="Serviços anteriores"><Icone nome="arrow-left" /></button>
+          <button type="button" class="seta seta-cheia" data-passo="1" aria-label="Próximos serviços"><Icone nome="arrow-right" /></button>
+        </div>
+      </div>
+      <ul class="trilho" data-trilho tabindex="0" aria-label="Lista de serviços">
+        {servicos.map((s) => (
+          <li class="servico" data-sobe>
+            <Foto nome={s.foto} alt={s.alt} larguras={[320, 480, 700]} sizes="(max-width: 767px) 78vw, 370px" />
+            <div>
+              <i class="ico"><Icone nome={s.icone} t={22} /></i>
+              <h3>{s.nome}</h3>
+              <p>{s.descricao}</p>
+              <p class="preco">a partir de <strong>{reais(s.preco)}</strong></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="espaco">
+    <div class="largura espaco">
+      <Foto nome="espaco" alt={t.espaco.alt} larguras={[480, 800, 1200, 1600]} sizes="(max-width: 900px) 92vw, 700px" class="espaco-foto" />
+      <div class="espaco-texto">
+        <Titulo {...t.espaco} />
+        <p class="apoio">{t.espaco.texto}</p>
+        <button class="botao botao-contorno" type="button" data-tour><span>{t.espaco.botao}</span></button>
+        <div class="kit" aria-hidden="true"><Foto nome="produtos/kit" alt="" larguras={[360, 600]} sizes="300px" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clara">
+    <div class="largura numeros">
+      <Titulo {...t.numeros} />
+      <ul>
+        {t.numeros.itens.map((n) => (
+          <li>
+            <i class="ico"><Icone nome={n.icone} t={22} /></i>
+            <span>{n.texto}</span>
+            <strong data-contar={n.valor ?? undefined} class:list={[n.valor === null && 'confirmar']}>{n.valor?.toLocaleString('pt-BR') ?? CONFIRMAR}</strong>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="faixa" data-faixa>
+    <Foto nome="luzes" alt="" larguras={[800, 1600]} sizes="100vw" class="fundo" />
+    <h2 class="so-leitor">{t.faixa} {b.nome}</h2>
+    <div class="faixa-trilho" aria-hidden="true">
+      {[0, 1, 2, 3].map(() => <span>{t.faixa} <em>{b.nome}</em></span>)}
+    </div>
+    <button type="button" class="pausar" data-pausar aria-pressed="false" aria-label="Pausar a animação" hidden><span><Icone nome="pause" t={18} /></span><span><Icone nome="play" t={18} /></span></button>
+  </section>
+
+  <section>
+    <div class="largura">
+      <Titulo {...t.vantagens} class="colchetes" />
+      <div class="vantagens">
+        <ul class="vant-esq">
+          {t.vantagens.esquerda.map((v) => <li><i class="ico"><Icone nome={v.icone} t={22} /></i>{v.texto}</li>)}
+        </ul>
+        <div class="anel">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" pathLength="100" /></svg>
+          <Foto nome="descanso" alt={t.vantagens.alt} larguras={[320, 560, 900]} sizes="(max-width: 767px) 280px, 400px" />
+        </div>
+        <ul class="vant-dir">
+          {t.vantagens.direita.map((v) => <li>{v}<Icone nome="check" t={22} /></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="clara" id="planos" data-alvo="planos">
+    <div class="largura">
+      <div class="cabeca"><Titulo {...t.planos} /><p class="apoio">{t.planos.texto}</p></div>
+      <ul class="planos">
+        {planos.map((p) => (
+          <li class:list={['plano', p.destaque && 'plano-destaque']} data-sobe>
+            <h3>{p.nome}{p.destaque && <span>{t.planos.selo}</span>}</h3>
+            <p>{p.resumo}</p>
+            <p class="plano-preco"><strong>{reais(p.preco)}</strong> por mês</p>
+            <ul>{p.inclui.map((i) => <li><Icone nome="check" t={18} />{i}</li>)}</ul>
+            <a class:list={['botao', p.destaque ? 'botao-claro' : 'botao-contorno']} href={zap(mensagemPlano(p, b.nome))} target="_blank" rel="noopener"><span>{t.planos.botao}</span><span class="so-leitor">: plano {p.nome}, pelo WhatsApp</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="barbeiros" data-alvo="barbeiros">
+    <div class="largura">
+      <Titulo {...t.equipe} />
+      <ul class="equipe">
+        {equipe.map((p) => (
+          <li data-sobe>
+            <div class="equipe-foto"><Foto nome={p.foto} alt={p.alt} larguras={[320, 480, 700]} sizes="(max-width: 767px) 45vw, 280px" /></div>
+            <h3>{p.nome}</h3>
+            <p>{p.especialidade}</p>
+            <p class="insta">{p.url ? <a href={p.url}>{p.instagram}</a> : p.instagram}</p>
+            <Botao barbeiro={p.id}>Agendar com {p.nome}</Botao>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="clara" id="loja">
+    <div class="largura">
+      <div class="cabeca"><Titulo {...t.loja} /><p class="apoio">{t.loja.texto}</p></div>
+      <div class="loja">
+        <Foto nome="salao" alt={t.loja.alt} larguras={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 560px" class="loja-foto" />
+        <ul>
+          {produtos.map((p) => (
+            <li>
+              <div class="produto-foto"><Foto nome={`produtos/${p.foto}`} alt={`${p.nome} da ${b.nome}`} larguras={[240, 420]} sizes="200px" /></div>
+              <h3>{p.nome}</h3>
+              <p>{p.detalhe}</p>
+              <p class="preco"><strong>{reais(p.preco)}</strong></p>
+              <a class="reservar" href={zap(mensagemProduto(p, b.nome))} target="_blank" rel="noopener">{t.loja.botao}<span class="so-leitor">: {p.nome}</span></a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" data-alvo="galeria">
+    <div class="largura">
+      <Titulo {...t.galeria} />
+      <div class="filtros" data-filtros hidden>
+        <div role="group" aria-label="Filtrar fotos">
+          {['Todos', ...galeria.filtros].map((f, i) => <button type="button" data-filtro={i ? f : ''} aria-pressed={String(!i)}>{f}</button>)}
+        </div>
+        <button type="button" class="ver-todos" data-ver-todos>{t.galeria.todos}<Icone nome="arrow-right" t={18} /></button>
+      </div>
+      <p class="so-leitor" role="status" data-contagem></p>
+      <ul class="galeria" data-galeria>
+        {galeria.fotos.map((f) => (
+          <li data-filtros-da-foto={f.filtros.join('|')}>
+            <figure><Foto nome={f.foto} alt={f.alt} larguras={[320, 480, 760]} sizes="(max-width: 767px) 45vw, 380px" /><figcaption>{f.legenda}</figcaption></figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="clara">
+    <div class="largura vozes">
+      <div>
+        <Titulo {...t.depoimentos} />
+        <p class="apoio">{t.depoimentos.aviso}</p>
+      </div>
+      <ul>
+        {depoimentos.slice(0, 3).map((d) => <li><blockquote>{d.texto}</blockquote><p>{d.autor}, {d.servico.toLowerCase()}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="largura vozes">
+      <Titulo {...t.duvidas} />
+      <div class="duvidas">
+        {duvidas.map((d) => <details name="duvidas"><summary>{d.p}<Icone nome="plus" /></summary><p>{d.r}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <Foto nome="final" alt="" larguras={[800, 1200, 1800]} sizes="100vw" class="fundo" />
+    <div class="largura">
+      <Titulo {...t.final} />
+      <p>{t.final.texto}</p>
+      <Botao claro>{t.agendar}</Botao>
+    </div>
+  </section>
+
+  <dialog class="tour" id="tour" aria-label="Tour pela barbearia">
+    <button type="button" class="redondo" data-fechar aria-label="Fechar"><Icone nome="x" /></button>
+    {t.tour.map((f, i) => <figure hidden={i > 0}><Foto nome={f.foto} alt={f.legenda} larguras={[800, 1600]} sizes="92vw" /><figcaption>{f.legenda}<span>{i + 1} de {t.tour.length}</span></figcaption></figure>)}
+    <div class="tour-botoes">
+      <button type="button" class="seta" data-passo="-1" aria-label="Foto anterior"><Icone nome="arrow-left" /></button>
+      <button type="button" class="seta seta-cheia" data-passo="1" aria-label="Próxima foto"><Icone nome="arrow-right" /></button>
+    </div>
+  </dialog>
+</Base>

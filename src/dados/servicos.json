@@ -1,0 +1,38 @@
+[
+  {
+    "id": "corte",
+    "nome": "Corte",
+    "icone": "scissors",
+    "descricao": "Na tesoura ou na máquina, com lavagem inclusa.",
+    "preco": 55,
+    "foto": "servico-corte",
+    "alt": "Mãos cortando o cabelo de um cliente com tesoura e pente"
+  },
+  {
+    "id": "barba",
+    "nome": "Barba",
+    "icone": "slice",
+    "descricao": "Desenho na navalha, com toalha quente.",
+    "preco": 45,
+    "foto": "servico-barba",
+    "alt": "Barbeiro fazendo a barba de um cliente com navalha"
+  },
+  {
+    "id": "sobrancelha",
+    "nome": "Sobrancelha",
+    "icone": "eye",
+    "descricao": "Limpeza e alinhamento, sem afinar demais.",
+    "preco": 20,
+    "foto": "servico-sobrancelha",
+    "alt": "Cliente na cadeira enquanto o barbeiro acerta a lateral do rosto"
+  },
+  {
+    "id": "pigmentacao",
+    "nome": "Pigmentação",
+    "icone": "droplet",
+    "descricao": "Cobre falhas na barba e no contorno do cabelo.",
+    "preco": 40,
+    "foto": "servico-pigmentacao",
+    "alt": "Cliente de barba cheia durante o acabamento"
+  }
+]

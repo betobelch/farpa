@@ -1,0 +1,86 @@
+{
+  "filtros": [
+    "Cortes",
+    "Barba",
+    "Espaço",
+    "Degradê"
+  ],
+  "fotos": [
+    {
+      "foto": "estilo-degrade",
+      "legenda": "Degradê alto",
+      "filtros": [
+        "Cortes",
+        "Degradê"
+      ],
+      "alt": "Homem de costas com degradê alto e desenho na nuca"
+    },
+    {
+      "foto": "luzes",
+      "legenda": "Salão principal",
+      "filtros": [
+        "Espaço"
+      ],
+      "alt": "Salão com luminárias em linhas cruzadas no teto"
+    },
+    {
+      "foto": "estilo-barba",
+      "legenda": "Barba cheia",
+      "filtros": [
+        "Barba",
+        "Cortes"
+      ],
+      "alt": "Perfil de cliente com cabelo curto e barba longa"
+    },
+    {
+      "foto": "estilo-topete",
+      "legenda": "Topete com lateral baixa",
+      "filtros": [
+        "Cortes",
+        "Degradê"
+      ],
+      "alt": "Perfil de homem de óculos, com topete e lateral raspada"
+    },
+    {
+      "foto": "estilo-maquina",
+      "legenda": "Acabamento na máquina",
+      "filtros": [
+        "Cortes",
+        "Degradê"
+      ],
+      "alt": "Barbeiro tatuado acerta a nuca do cliente com a máquina"
+    },
+    {
+      "foto": "servico-barba",
+      "legenda": "Barba na navalha",
+      "filtros": [
+        "Barba"
+      ],
+      "alt": "Navalha contornando a barba de um cliente deitado"
+    },
+    {
+      "foto": "estilo-secador",
+      "legenda": "Finalização com secador",
+      "filtros": [
+        "Cortes"
+      ],
+      "alt": "Barbeiro finaliza o cabelo de um cliente com secador"
+    },
+    {
+      "foto": "bancada",
+      "legenda": "Cadeiras e espelhos",
+      "filtros": [
+        "Espaço"
+      ],
+      "alt": "Dois atendimentos lado a lado diante do espelho"
+    },
+    {
+      "foto": "estilo-grisalho",
+      "legenda": "Corte na tesoura",
+      "filtros": [
+        "Cortes"
+      ],
+      "alt": "Cliente grisalho durante um corte na tesoura"
+    }
+  ]
+}

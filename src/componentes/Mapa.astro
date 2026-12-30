@@ -1,0 +1,10 @@
+---
+// Mapa ilustrativo: o endereço é fictício. Para um cliente real, troque por uma imagem estática do mapa.
+import barbearia from '../dados/barbearia.json';
+---
+<svg class="mapa" viewBox="0 0 320 180" role="img" aria-label={`Mapa ilustrativo com a ${barbearia.nome} na ${barbearia.endereco.rua}`}>
+  <rect width="320" height="180" fill="#e6ded5" />
+  <g fill="#f4efe9"><path d="M0 0h70v48H0zM84 0h92v48H84zM190 0h130v34L190 48zM0 62h70v54H0zM84 62h92v54H84zM190 62l130-14v68H190zM0 130h70v50H0zM84 130h92v50H84zM190 130h130v50H190z" /></g>
+  <path d="M200 74h60v30h-60z" fill="#d6cfc2" />
+  <circle cx="130" cy="122" r="17" fill="#ff5a1f" /><circle cx="130" cy="122" r="6" fill="#111" />
+</svg>

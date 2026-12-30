@@ -1,0 +1,13 @@
+---
+// Com data-agendar, o clique abre o painel. Sem JavaScript, o link leva direto ao WhatsApp ou ao sistema externo.
+import Icone from './Icone.astro';
+import barbearia from '../dados/barbearia.json';
+import { linkWhatsapp, mensagemInicial } from '../lib/agenda.js';
+interface Props { claro?: boolean; barbeiro?: string; servico?: string; class?: string }
+const { claro, barbeiro, servico, class: classe } = Astro.props;
+const externo = barbearia.agendamento.linkExterno;
+---
+<a class:list={['botao', claro && 'botao-claro', classe]} href={externo || linkWhatsapp(barbearia.whatsapp, mensagemInicial(barbearia.nome))} target="_blank" rel="noopener" data-agendar={externo ? undefined : ''} data-barbeiro={barbeiro} data-servico={servico}>
+  <span><slot /></span>
+  <i class="quad"><Icone nome="arrow-right" t={16} /><Icone nome="arrow-right" t={16} /></i>
+</a>

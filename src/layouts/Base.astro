@@ -1,0 +1,97 @@
+---
+import '@fontsource-variable/archivo/standard.css';
+import '@fontsource-variable/archivo/standard-italic.css';
+import '@fontsource-variable/manrope';
+import '../estilos/base.css';
+import normal from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
+import italico from '@fontsource-variable/archivo/files/archivo-latin-standard-italic.woff2?url';
+import Agendar from '../componentes/Agendar.astro';
+import Botao from '../componentes/Botao.astro';
+import Icone from '../componentes/Icone.astro';
+import Logo from '../componentes/Logo.astro';
+import Mapa from '../componentes/Mapa.astro';
+import barbearia from '../dados/barbearia.json';
+import textos from '../dados/textos.json';
+import { linkWhatsapp, mensagemInicial } from '../lib/agenda.js';
+interface Props { titulo: string; descricao: string; schema?: object; indexar?: boolean }
+const { titulo, descricao, schema, indexar = true } = Astro.props;
+const b = barbearia, inicio = Astro.url.pathname === '/', ancora = (id: string) => (inicio ? `#${id}` : `/#${id}`);
+const zap = linkWhatsapp(b.whatsapp, mensagemInicial(b.nome));
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#f4efe9" />
+    {!indexar && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={normal} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={italico} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={`${b.nome} Barbearia`} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <div class="largura topo-linha">
+        <a class="topo-logo" href={inicio ? '#inicio' : '/'}><Logo t={72} /></a>
+        <nav class="menu" aria-label="Principal">
+          {textos.menu.map((m, i) => <a href={ancora(m.id)} data-secao={m.id} aria-current={inicio && !i ? 'true' : undefined}>{m.texto}</a>)}
+        </nav>
+        <Botao>{textos.agendar}</Botao>
+        <details class="gaveta">
+          <summary aria-label="Menu"><Icone nome="menu" t={24} /></summary>
+          <nav aria-label="Menu">{textos.menu.map((m) => <a href={ancora(m.id)}>{m.texto}</a>)}</nav>
+        </details>
+      </div>
+    </header>
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    <footer class="rodape" id="contato">
+      <div class="largura rodape-grade">
+        <div>
+          <Logo t={104} />
+        </div>
+        <div>
+          <h2>Contato</h2>
+          <ul>
+            <li><Icone nome="map-pin" t={18} /><span>{b.endereco.rua}<br />{b.endereco.bairro}, {b.endereco.cidade}, {b.endereco.uf}</span></li>
+            <li><Icone nome="phone" t={18} />{b.demonstrativo ? <span>{b.telefone}</span> : <a href={`tel:+55${b.telefone.replace(/\D/g, '')}`}>{b.telefone}</a>}</li>
+            <li><Icone nome="mail" t={18} />{b.demonstrativo ? <span>{b.email}</span> : <a href={`mailto:${b.email}`}>{b.email}</a>}</li>
+            <li><Icone nome="message-circle" t={18} /><a href={zap} target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><span class="arroba" aria-hidden="true">@</span>{b.instagram.url ? <a href={b.instagram.url}>Instagram {b.instagram.usuario}</a> : <span>Instagram {b.instagram.usuario}</span>}</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Horário</h2>
+          <dl class="horarios">
+            {b.horarios.map((h) => <div><dt>{h.rotulo}</dt><dd>{h.abre ? `${h.abre} às ${h.fecha}` : 'Fechado'}</dd></div>)}
+          </dl>
+          <h2>Links</h2>
+          <nav class="rodape-links" aria-label="Rodapé">{textos.menu.slice(1, -1).map((m) => <a href={ancora(m.id)}>{m.texto}</a>)}<a href="/privacidade/">Privacidade</a></nav>
+        </div>
+        <div><Mapa /></div>
+      </div>
+      <div class="largura rodape-fim">
+        {b.demonstrativo && <p>{b.avisoDemonstrativo}</p>}
+        <p>© {new Date().getFullYear()} {b.nome} Barbearia</p>
+      </div>
+    </footer>
+    <a class="flutuante some" href={zap} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp" data-flutuante><Icone nome="message-circle" t={26} /></a>
+    <Agendar />
+    <script>import '../scripts/pagina.js';</script>
+  </body>
+</html>

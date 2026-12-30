@@ -1,0 +1,12 @@
+---
+import barbearia from '../dados/barbearia.json';
+interface Props { t?: number }
+const { t = 72 } = Astro.props;
+const nome = barbearia.nome.toUpperCase();
+---
+<svg class="logo" width={t} height={t} viewBox="0 0 100 100" role="img" aria-label={`${barbearia.nome} Barbearia`}>
+  <circle cx="50" cy="50" r="48" fill="#ff5a1f" />
+  <path d="M71 4 96 0 86 22Z" fill="#ff5a1f" />
+  <text x="50" y="56" text-anchor="middle" class="logo-nome" textLength="78" lengthAdjust="spacingAndGlyphs">{nome}</text>
+  <text x="50" y="71" text-anchor="middle" class="logo-sub" textLength="58">BARBEARIA</text>
+</svg>

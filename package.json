@@ -1,0 +1,33 @@
+{
+  "name": "farpa",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.mjs",
+    "fotos": "node ferramentas/fotos.mjs",
+    "render": "node ferramentas/render/renderizar.mjs",
+    "verificar": "node ferramentas/verificar.mjs",
+    "lighthouse": "node ferramentas/lighthouse.mjs",
+    "capturas": "node ferramentas/capturas.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/archivo": "^5.0.0",
+    "@fontsource-variable/manrope": "^5.0.0",
+    "astro": "^7.5.3",
+    "lucide-static": "^1.96.0",
+    "motion": "^15.0.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.0.0",
+    "playwright-core": "^1.66.1"
+  }
+}

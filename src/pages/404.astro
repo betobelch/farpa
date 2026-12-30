@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import barbearia from "../dados/barbearia.json";
+---
+<Base titulo={`Página não encontrada | ${barbearia.nome} Barbearia`} descricao="Este endereço não existe no site da barbearia." indexar={false}>
+  <section class="largura simples"><h1>Página não encontrada</h1><p class="apoio">O endereço pode ter mudado.</p><a class="botao" href="/"><span>Ir para o início</span></a></section>
+</Base>

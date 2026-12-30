@@ -1,0 +1,39 @@
+[
+  {
+    "id": "barba",
+    "nome": "Barba",
+    "preco": 99,
+    "resumo": "Para manter a barba desenhada.",
+    "inclui": [
+      "Barba quantas vezes quiser",
+      "Toalha quente em toda visita",
+      "10% de desconto na loja"
+    ],
+    "destaque": false
+  },
+  {
+    "id": "completo",
+    "nome": "Corte e barba",
+    "preco": 179,
+    "resumo": "Para sair pronto em toda visita.",
+    "inclui": [
+      "Corte e barba quantas vezes quiser",
+      "Sobrancelha inclusa",
+      "Horário fixo na agenda",
+      "15% de desconto na loja"
+    ],
+    "destaque": true
+  },
+  {
+    "id": "corte",
+    "nome": "Corte",
+    "preco": 119,
+    "resumo": "Para não deixar o corte passar do ponto.",
+    "inclui": [
+      "Corte quantas vezes quiser",
+      "Lavagem inclusa",
+      "10% de desconto na loja"
+    ],
+    "destaque": false
+  }
+]

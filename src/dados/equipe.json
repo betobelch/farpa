@@ -1,0 +1,38 @@
+[
+  {
+    "id": "caio",
+    "nome": "Caio",
+    "especialidade": "Barba na navalha",
+    "instagram": "@caio.farpa",
+    "url": "",
+    "foto": "equipe-1",
+    "alt": "Caio, de chapéu e camisa xadrez, atende um cliente"
+  },
+  {
+    "id": "ravi",
+    "nome": "Ravi",
+    "especialidade": "Cachos e volume",
+    "instagram": "@ravi.farpa",
+    "url": "",
+    "foto": "equipe-2",
+    "alt": "Ravi, de cabelo cacheado claro e barba, atrás de um cliente"
+  },
+  {
+    "id": "teo",
+    "nome": "Teo",
+    "especialidade": "Degradê",
+    "instagram": "@teo.farpa",
+    "url": "",
+    "foto": "equipe-3",
+    "alt": "Teo, de cabelo preso em coque, com a máquina na mão"
+  },
+  {
+    "id": "davi",
+    "nome": "Davi",
+    "especialidade": "Tranças e tesoura",
+    "instagram": "@davi.farpa",
+    "url": "",
+    "foto": "equipe-4",
+    "alt": "Davi, de tranças e barba, concentrado no atendimento"
+  }
+]

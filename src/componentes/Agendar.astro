@@ -1,0 +1,50 @@
+---
+import Icone from './Icone.astro';
+import barbearia from '../dados/barbearia.json';
+import servicos from '../dados/servicos.json';
+import equipe from '../dados/equipe.json';
+import { reais } from '../lib/agenda.js';
+const { periodos } = barbearia.agendamento;
+---
+<dialog class="painel" id="agendar" aria-labelledby="t-agendar">
+  <form novalidate data-dados={JSON.stringify({ barbearia, servicos: servicos.map(({ id, nome, preco }) => ({ id, nome, preco })), equipe: equipe.map(({ id, nome }) => ({ id, nome })) })}>
+    <header>
+      <h2 id="t-agendar" tabindex="-1">Agendar horário</h2>
+      <button type="button" class="redondo" data-fechar aria-label="Fechar"><Icone nome="x" /></button>
+    </header>
+    <div class="campo">
+      <label for="servico">Serviço</label>
+      <select id="servico" name="servico" required aria-describedby="e-servico">
+        <option value="">Escolha</option>
+        {servicos.map((s) => <option value={s.id}>{s.nome}, a partir de {reais(s.preco)}</option>)}
+      </select>
+      <p class="erro" id="e-servico"></p>
+    </div>
+    <div class="campo">
+      <label for="barbeiro">Barbeiro</label>
+      <select id="barbeiro" name="barbeiro">
+        <option value="">Qualquer um</option>
+        {equipe.map((b) => <option value={b.id}>{b.nome}</option>)}
+      </select>
+    </div>
+    <div class="campo">
+      <label for="dia">Dia</label>
+      <input type="date" id="dia" name="dia" required aria-describedby="e-dia" />
+      <p class="erro" id="e-dia"></p>
+    </div>
+    <fieldset class="campo" aria-describedby="e-periodo">
+      <legend>Período</legend>
+      <div class="opcoes">
+        {periodos.map((p) => <label><input type="radio" name="periodo" value={p.id} /><span>{p.rotulo}</span></label>)}
+      </div>
+      <p class="erro" id="e-periodo"></p>
+    </fieldset>
+    <div class="campo">
+      <label for="nome">Seu nome</label>
+      <input id="nome" name="nome" autocomplete="name" maxlength="60" required aria-describedby="e-nome" />
+      <p class="erro" id="e-nome"></p>
+    </div>
+    <button class="botao botao-cheio" type="submit"><span>Continuar no WhatsApp</span><i class="quad"><Icone nome="arrow-right" t={16} /><Icone nome="arrow-right" t={16} /></i></button>
+    <p class="nota" role="status" data-aviso>A barbearia confirma o horário na conversa.</p>
+  </form>
+</dialog>

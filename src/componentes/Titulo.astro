@@ -1,0 +1,11 @@
+---
+interface Props { etiqueta?: string; linhas: string[]; antes?: string; destaque?: string; class?: string }
+const { etiqueta, linhas, antes, destaque, class: classe } = Astro.props;
+---
+<div class:list={['titulo', classe]}>
+  {etiqueta && <p class="etiqueta">{etiqueta}</p>}
+  <h2>
+    {linhas.map((l) => <Fragment><span>{l}</span>{' '}</Fragment>)}
+    {destaque && <span>{antes && <Fragment>{antes}{' '}</Fragment>}<em>{destaque}</em></span>}
+  </h2>
+</div>

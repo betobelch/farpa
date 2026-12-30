@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import b from '../dados/barbearia.json';
+---
+<Base titulo={`Privacidade | ${b.nome} Barbearia`} descricao="Como este site trata os dados do agendamento e quais serviços recebem essas informações.">
+  <section class="largura simples">
+    <h1>Privacidade</h1>
+    <h2>Agendamento</h2>
+    <p>O serviço, o barbeiro, o dia, o período e o nome que você escolhe servem só para montar a mensagem do WhatsApp. O site não guarda nem envia esses dados: quem envia é você, na conversa.</p>
+    <h2>WhatsApp</h2>
+    <p>Depois que a conversa abre, valem as regras do próprio WhatsApp. A barbearia usa a mensagem para confirmar o horário.</p>
+    <h2>Cookies e visitas</h2>
+    <p>O site não usa cookies nem ferramentas que acompanham visitantes.</p>
+    <h2>Seus direitos</h2>
+    <p>Para ver, corrigir ou apagar os seus dados, escreva para {b.email}.</p>
+    {b.demonstrativo && <p>{b.avisoDemonstrativo}</p>}
+  </section>
+</Base>

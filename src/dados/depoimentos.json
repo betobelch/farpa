@@ -1,0 +1,17 @@
+[
+  {
+    "texto": "Exemplo: conte aqui o que um cliente disse sobre o corte.",
+    "autor": "Nome do cliente",
+    "servico": "Corte"
+  },
+  {
+    "texto": "Exemplo: conte aqui o que um cliente disse sobre o atendimento.",
+    "autor": "Nome do cliente",
+    "servico": "Barba"
+  },
+  {
+    "texto": "Exemplo: conte aqui o que um assinante disse sobre o plano.",
+    "autor": "Nome do cliente",
+    "servico": "Plano corte e barba"
+  }
+]

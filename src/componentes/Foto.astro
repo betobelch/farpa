@@ -1,0 +1,10 @@
+---
+import { Picture } from 'astro:assets';
+const fotos = import.meta.glob<{ default: ImageMetadata }>('/src/imagens/**/*.webp', { eager: true });
+interface Props { nome: string; alt: string; larguras: number[]; sizes: string; prioridade?: boolean; class?: string }
+const { nome, alt, larguras, sizes, prioridade = false, class: classe } = Astro.props;
+const src = fotos[`/src/imagens/${nome}.webp`]?.default;
+if (!src) throw new Error(`Foto sem arquivo: src/imagens/${nome}.webp`);
+const ws = larguras.filter((w) => w < src.width).concat(larguras.some((w) => w >= src.width) ? [src.width] : []);
+---
+<Picture {src} {alt} widths={ws} {sizes} formats={['avif']} fallbackFormat="webp" quality={62} class={classe} loading={prioridade ? 'eager' : 'lazy'} decoding="async" {...(prioridade ? { fetchpriority: 'high' as const } : {})} />
